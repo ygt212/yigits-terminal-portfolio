@@ -1,0 +1,53 @@
+---
+title: "3D Gamified Portfolio"
+description: "Three.js ve Vanilla JavaScript ile geliştirilmiş, oyunlaştırılmış 3D portföy dünyası"
+technologies: ["Three.js", "Vanilla JavaScript", "Vite", "GSAP", "WebGL"]
+githubUrl: "https://github.com/ygt212/yigits-gamified-portfolio"
+liveUrl: "https://yigits-gamified-portfolio.vercel.app/"
+featured: true
+date: "19-12-2025"
+---
+
+# 3D Gamified Portfolio
+
+Geleneksel portföy sitelerinden sıkıldıysanız, doğru yerdesiniz! Bu proje, yeteneklerinizi ve projelerinizi sergilemek için tamamen etkileşimli bir 3D dünya sunar. Karakterinizi yönlendirin, NPC'lerle konuşun ve projeleri keşfedin.
+
+## Özellikler
+
+- **3. Şahıs Karakter Kontrolü**: WASD veya ok tuşlarıyla karakteri yönlendir
+- **NPC Diyalog Sistemi**: Rehber ve Neymar ile sohbet et, bilgi edin
+- **Proje Sergisi**: Stadın arkasındaki posterden projeleri incele
+- **Animasyon State Machine**: Idle, Run ve Dance animasyonları arası smooth geçişler
+- **Tam Mobil Desteği**: Sanal joystick ve touch butonları ile tam uyumluluk
+
+## Teknoloji Yığını
+
+Modern web ve 3D teknolojileri ile sıfırdan inşa edildi:
+
+- **Three.js v0.182** - 3D rendering, WebGL, GLTFLoader, AnimationMixer
+- **Vite v7.3** - Lightning-fast HMR, Asset bundling
+- **GSAP v3.14** - Kamera geçişleri ve UI animasyonları
+- **NippleJS** - Mobil sanal joystick desteği
+- **lil-gui** - Geliştirici debug arayüzü
+- **Blender** - 3D model ve animasyon hazırlama (GLTF/GLB export)
+
+## Zorluklar ve Çözümler
+
+### 1. Kamera-Relatif Hareket
+Ana zorluk, karakterin kameranın baktığı yöne göre hareket etmesini sağlamaktı. Kameranın forward vektörünü hesaplayıp, Y eksenini sıfırlayarak normalize edilmiş bir yön vektörü oluşturuldu.
+
+### 2. Animasyon Geçişleri
+Idle-Run-Dance arasında kesintisiz geçişler için Three.js AnimationMixer ile crossFade yöntemi kullanıldı. State machine mantığıyla her inputa göre doğru animasyona smooth geçiş sağlandı.
+
+### 3. Mobil Optimizasyonu
+Touch inputları için NippleJS entegre edildi. Dance butonu ve interaction butonları mobil kullanıcılar için eklendi. Joystick ile 360 derece hareket desteği sağlandı.
+
+### 4. DRACO Sıkıştırması
+Büyük GLB dosyalarını optimize etmek için DRACOLoader entegre edildi. Bu sayede city.glb modeli başarıyla yükleniyor.
+
+## Performans Optimizasyonları
+
+- Bounding-box collision yerine distance-based collision
+- TubeGeometry ile düşük poly navigasyon çizgisi
+- RequestAnimationFrame ile optimize edilmiş render loop
+- Loading screen ile asset preloading

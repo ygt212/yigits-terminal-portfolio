@@ -1,0 +1,145 @@
+================================================================================
+TERMINAL PORTFOLIO - GELİŞTİRİCİ & KULLANIM RAPORU (v1.0)
+================================================================================
+
+TARİH: 24.12.2025
+HAZIRLAYAN: Antigravity AI (Google DeepMind)
+TÜR: Teknik Dokümantasyon
+
+--------------------------------------------------------------------------------
+1. PROJE KÜNYESİ
+--------------------------------------------------------------------------------
+Bu proje, modern web teknolojilerini retro terminal estetiği ile birleştiren interaktif bir
+portfolyo uygulamasıdır.
+
+- Framework:        Next.js 16.1.1 (App Router)
+- Dil:              TypeScript 5.x
+- UI Kütüphanesi:   React 19.2.3
+- Styling:          Tailwind CSS v4 (Alpha/Beta)
+- Animasyonlar:     Framer Motion 12.x, React Type Animation
+- Ses Efektleri:    use-sound 5.x
+- Paket Yöneticisi: npm / npx
+- Mimari Desen:     Command Pattern (Komut işleme mantığı için)
+
+--------------------------------------------------------------------------------
+2. DOSYA MİMARİSİ (ÖZET)
+--------------------------------------------------------------------------------
+terminal-portfolio/
+│
+├── public/                 # Statik dosyalar
+│   └── sounds/             # Ses dosyaları (type.mp3, enter.mp3, error.mp3)
+│
+├── src/
+│   ├── app/                # Next.js App Router
+│   │   ├── actions.ts      # Server Actions (Dosya okuma köprüsü)
+│   │   ├── globals.css     # Global stiller, CRT efektleri, Renk değişkenleri
+│   │   ├── layout.tsx      # Ana layout (Font tanımları, Hydration fix)
+│   │   └── page.tsx        # Ana sayfa (TerminalLayout > TerminalWindow)
+│   │
+│   ├── components/         # React Bileşenleri
+│   │   ├── HistoryDisplay.tsx  # Komut geçmişi ve çıktı renderlama (Typing effect burada)
+│   │   ├── InputLine.tsx       # Kullanıcı giriş alanı
+│   │   ├── TerminalLayout.tsx  # CRT ekranı, Boot sequence, Scanlines
+│   │   └── TerminalWindow.tsx  # Ana terminal penceresi, Shake effect, Ses entegrasyonu
+│   │
+│   ├── content/            # MDX İçerikleri (Blog ve Projeler)
+│   │   ├── blog/
+│   │   └── projects/
+│   │
+│   ├── hooks/              # Custom Hooks
+│   │   ├── useTerminal.ts      # Core logic (History, Command processing, Tab completion)
+│   │   └── useTerminalSound.ts # Ses yönetimi (Mute/Unmute logic)
+│   │
+│   ├── lib/                # Yardımcı Fonksiyonlar ve Lojik
+│   │   ├── command-registry.ts # Komut kayıt ve çalıştırma motoru
+│   │   ├── commands.ts         # Komut tanımları (help, ls, echo, vb.)
+│   │   └── file-system.ts      # Server-side dosya okuma (fs modülü)
+│   │
+│   └── types/              # TypeScript Tipleri
+│       └── index.ts
+│
+└── package.json
+
+--------------------------------------------------------------------------------
+3. ÖZELLİK SETİ (FEATURES)
+--------------------------------------------------------------------------------
+
+A. GÖRSEL EFEKTLER (THE MATRIX VIBE)
+   - CRT Scanlines: Ekran üzerinde kayan yatay çizgiler (CSS animation).
+   - Vignette: Ekran köşelerinde sinematik kararma.
+   - Text Glow: Yazılarda neon/fosforlu yeşil parlama efekti.
+   - Boot Sequence: Sayfa yüklenişinde BIOS POST ekranı simülasyonu.
+   - Shake on Error: Geçersiz komutta ekran titreme efekti.
+
+B. SES SİSTEMİ
+   - Typing Sound: Her tuşa basışta mekanik klavye sesi.
+   - Submit Sound: Enter tuşu ile onay sesi.
+   - Error Sound: Hata durumunda uyarı tonu.
+   - Kontrol: 'mute' ve 'unmute' komutları ile kontrol edilebilir.
+
+C. TERMINAL YETENEKLERİ
+   - Tab Completion: Komutları (örn: 'pro' -> 'projects ') ve dosya yollarını (kısmi aktif) tamamlar.
+   - Command History: Yukarı/Aşağı ok tuşları ile eski komutlara erişim.
+   - File System Simulation: Gerçek dosya sistemi gibi davranan 'ls' ve 'cat' komutları.
+   - MDX Rendering: Markdown dosyalarını okuyup terminal formatında render eder.
+
+--------------------------------------------------------------------------------
+4. KOMUT REFERANSI
+--------------------------------------------------------------------------------
+| Komut      | Açıklama                                      | Örnek Kullanım            |
+|------------|-----------------------------------------------|---------------------------|
+| help       | Mevcut tüm komutları listeler.                | help                      |
+| clear      | Ekranı temizler (ctrl+l kısayolu da çalışır). | clear                     |
+| ls         | Dizin içeriğini listeler.                     | ls, ls projects, ls blog  |
+| cat        | Dosya içeriğini okur.                         | cat projects/portfolio    |
+| projects   | Projeleri listeler (ls projects alias).       | projects                  |
+| about      | Geliştirici hakkında bilgi verir.             | about                     |
+| skills     | Yetenekleri ve teknolojileri listeler.        | skills                    |
+| contact    | İletişim bilgilerini gösterir.                | contact                   |
+| date       | Güncel tarih ve saati gösterir.               | date                      |
+| echo       | Yazılan metni ekrana basar.                   | echo Merhaba Dünya        |
+| history    | Komut geçmişini listeler.                     | history                   |
+| neofetch   | Sistem bilgilerini ASCII logo ile gösterir.   | neofetch                  |
+| mute       | Ses efektlerini kapatır.                      | mute                      |
+| unmute     | Ses efektlerini açar.                         | unmute                    |
+
+--------------------------------------------------------------------------------
+5. İÇERİK YÖNETİMİ (NASIL DÜZENLERİM?)
+--------------------------------------------------------------------------------
+
+Soru: Yeni bir proje eklemek istiyorum. Ne yapmalıyım?
+Cevap: 
+1. `src/content/projects/` klasörüne yeni bir `.mdx` dosyası oluşturun (örn: `yeni-proje.mdx`).
+2. Dosyanın başına şu frontmatter'ı ekleyin:
+   ---
+   title: "Proje Adı"
+   description: "Kısa açıklama"
+   date: "2025-01-01"
+   technologies: ["React", "Node.js"]
+   githubUrl: "https://..."
+   liveUrl: "https://..."
+   ---
+3. Altına markdown içeriğinizi yazın. `ls projects` komutunda otomatik görünecektir.
+
+Soru: 'about' komutunun çıktısını değiştirmek istiyorum.
+Cevap:
+`src/lib/commands.ts` dosyasını açın. `aboutCommand` tanımlamasını bulun ve `handler` fonksiyonundaki metinleri güncelleyin.
+
+Soru: 'skills' listesini güncellemek istiyorum.
+Cevap:
+`src/lib/commands.ts` dosyasında en üstte `aboutData` veya `skillsCommand` içindeki JSON objesini düzenleyin.
+
+Soru: Yeşil rengi değiştirmek istiyorum.
+Cevap:
+`src/app/globals.css` dosyasında `:root` altındaki `--foreground` ve `--color-primary` değişkenlerini değiştirin. Örneğin Amber rengi için: `#ffb86c`.
+
+--------------------------------------------------------------------------------
+6. BİLİNEN SINIRLAR VE NOTLAR
+--------------------------------------------------------------------------------
+1. Ses Dosyaları: `public/sounds/` klasörü şu an boştur. `type.mp3`, `enter.mp3` ve `error.mp3` dosyalarını eklemeniz gerekmektedir. Dosyalar eklenene kadar sesler çıkmayacaktır (hata vermez).
+2. Mobil Uyumluluk: Sanal klavye desteği (input focus) vardır ancak mobil deneyim henüz optimize edilmemiştir (Faz 4 konusu olabilir).
+3. Browser Extensions: Bazı tarayıcı eklentileri DOM'a müdahale ederse Hydration hatası verebilir. `layout.tsx` içinde `suppressHydrationWarning` ile bu engellenmiştir.
+
+================================================================================
+RAPOR SONU
+================================================================================

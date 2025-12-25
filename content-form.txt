@@ -1,0 +1,70 @@
+================================================================================
+TERMINAL PORTFOLIO - İÇERİK DÜZENLEME FORMU
+================================================================================
+Lütfen aşağıdaki alanları kendi bilgilerinizle doldurun. Değiştirmek istemediğiniz
+alanları olduğu gibi bırakabilirsiniz.
+
+[PERSONAL_INFO]
+Name: Turan
+Title: Full Stack Geliştirici
+Location: İstanbul, Türkiye
+Email: contact@turan.dev
+Bio_Line1: Modern web teknolojilerinde uzmanlaşmış tutkulu bir geliştiriciyim.
+Bio_Line2: Karmaşık problemlere zarif çözümler üretmeyi severim.
+Bio_Line3: Açık kaynak tutkunu ve sürekli öğrenen biriyim.
+Bio_Line4: JavaScript ekosistemine her zaman güvenirim.
+
+[SOCIALS]
+GitHub: https://github.com/turan
+LinkedIn: https://linkedin.com/in/turan
+Twitter: https://twitter.com/turan
+Website: https://turan.dev
+
+[TERMINAL_SETTINGS]
+Username: ziyaretci
+Host_Name: portfolyo
+Prompt_Symbol: $
+Warning: Hex kodlarını # ile başlatın.
+User_Color: #50fa7b
+Host_Color: #bd93f9
+Command_Color: #f8f8f2
+
+[WELCOME_MESSAGES]
+Line1: Etkileşimli terminal portfolyoma hoş geldiniz!
+Line2: Burası çalışmalarımı keşfetmeniz için tasarlandı.
+Line3: Buradaki her şey klavye komutlarına yanıt verir.
+
+[SKILLS]
+(Virgül ile ayırarak yazınız)
+Frontend: React, Next.js, TypeScript, Tailwind CSS, Framer Motion, Three.js
+Backend: Node.js, Bun, PostgreSQL, Redis, GraphQL, Docker
+DevOps: AWS, Vercel, GitHub Actions, Linux, Nginx
+
+[NEW_PROJECT_TEMPLATE]
+Yeni bir proje eklemek için aşağıdaki şablonu kopyalayıp yeni bir .mdx dosyası oluşturun 
+(Konum: src/content/projects/yeni-proje-Adi.mdx):
+
+---
+title: "Proje Başlığı"
+description: "Projenin kısa ve etkileyici bir açıklaması."
+date: "2025-01-01"
+technologies: ["React", "TypeScript", "Node.js"]
+githubUrl: "https://github.com/kullanici/proje"
+liveUrl: "https://ornek-proje.com"
+---
+
+# Proje Hakkında
+
+Bu proje, terminal arayüzünde MDX formatının gücünü gösterir.
+
+## Özellikler
+- Özellik 1
+- Özellik 2
+- Özellik 3
+
+## Kurulum
+
+```bash
+npm install
+npm run dev
+```
